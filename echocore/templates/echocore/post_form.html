@@ -1,0 +1,14 @@
+{% extends 'echocore/base.html' %} {% block content %}
+<h1>{% if form.instance.pk %}Edit Post{% else %}New Post{% endif %}</h1>
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  <table>
+    {{ form.as_table }}
+  </table>
+  <button type="submit" class="btn">Save</button>
+  <a href="{% url 'echocore:post_list' %}">Cancel</a>
+  {{ form.body.label_tag }}<br>
+{{ form.body }}
+<small style="color:#666;">No judgement—only support. You can remain anonymous.</small>
+</form>
+{% endblock %}

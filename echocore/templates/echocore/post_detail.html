@@ -1,0 +1,64 @@
+{% extends 'echocore/base.html' %} {% block content %}
+<div class="card">
+  <h2>{{ post.title|default:"Untitled" }}</h2>
+  <p>
+    <strong>Category:</strong> {{ post.category|default:"—" }} |
+    <strong>Emotion:</strong> {{ post.emotion_tag }} |
+    <strong>Intensity:</strong> {{ post.intensity }}/5
+  </p>
+  <p>{{ post.body|linebreaks }}</p>
+  {% if post.image %}
+  <img src="{{ post.image.url }}" alt="image" />
+  {% endif %}
+  <small>{{ post.created_at|date:"d M Y H:i" }}</small>
+
+  {% if post.ai_response %}
+  <div
+    style="
+      margin-top: 15px;
+      background: #e3f2fd;
+      padding: 10px;
+      border-radius: 6px;
+    "
+  >
+    <strong>AI reply:</strong> {{ post.ai_response.text }}
+  </div>
+  {% endif %}
+
+  <div style="margin-top: 20px">
+    <a class="btn" href="{% url 'echocore:post_update' post.pk %}">Edit</a>
+    <a class="btn btn-danger" href="{% url 'echocore:post_delete' post.pk %}"
+      >Delete</a
+    >
+    <a href="{% url 'echocore:post_list' %}">Back to list</a>
+  </div>
+</div>
+
+<!-- Comments -->
+<div class="card">
+  <h3>Comments</h3>
+  <form method="post" action="{% url 'echocore:add_comment' post.pk %}">
+    {% csrf_token %} {{ comment_form.as_p }}
+    <button type="submit" class="btn">Post</button>
+  </form>
+
+  {% for c in comments %}
+  <div
+    style="border-left: 3px solid #1976d2; padding-left: 10px; margin: 10px 0"
+  >
+    <strong>{{ c.profile|slice:":8" }}</strong> · {{ c.text }} <br /><small
+      >{{ c.created_at|date:"d M H:i" }}</small
+    >
+  </div>
+  {% empty %}
+  <p>No comments yet.</p>
+  {% endfor %}
+</div>
+
+<p>
+  <small>
+    Tone: {{ post.get_temperature_display }} | Gender: {{
+    post.get_gender_display }} | My words: {{ post.emotion_text|default:"—" }}
+  </small>
+</p>
+{% endblock %}

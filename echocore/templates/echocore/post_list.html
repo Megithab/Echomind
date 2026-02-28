@@ -1,0 +1,35 @@
+{% extends 'echocore/base.html' %} {% block content %}
+<h1>Emotional Journal</h1>
+<a class="btn" href="{% url 'echocore:post_create' %}">+ New Post</a>
+
+{% for post in posts %}
+<div class="card">
+  <h3>
+    <a href="{% url 'echocore:post_detail' post.pk %}"
+      >{{ post.title|default:"Untitled" }}</a
+    >
+  </h3>
+  <p>
+    <strong>Emotion:</strong> {{ post.emotion_tag }} |
+    <strong>Intensity:</strong> {{ post.intensity }}/5
+  </p>
+  <p>
+    <Hot>Temprature</Hot>> {{ post.emotion_tag }} |
+    <cold>Tempature</cold>:{{ post.Temp }}/5
+  </p>
+  <p>
+    <Emotional Text> </Emotional Text> :> {{ post.emotion_tag }} |
+    <Emotional Text> </Emotional Text> {{ post.intensity }}/5
+  </p>
+  <p>{{ post.body|truncatewords:20 }}</p>
+  {% if post.image %}
+  <img src="{{ post.image.url }}" alt="image" />
+  {% endif %}
+  <small>{{ post.created_at|date:"d M Y H:i" }}</small>
+</div>
+{% empty %}
+<p>
+  No posts yet.
+  <a href="{% url 'echocore:post_create' %}">Write the first one.</a>
+</p>
+{% endfor %} {% endblock %}
